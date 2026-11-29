@@ -839,10 +839,12 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         float backgroundWeight = smoothstep(0.45, 0.95, luminance);
         fragColor.rgb *= 1.0 - 0.072 * rollingBand * backgroundWeight;
     } else {
-        // Dim the glass and background glow by up to 4.8%, preserving bright text.
+        // A near-black background hides small multiplicative changes.
+        // Dim the glass and ring glow by up to 30% and bright text by up to 12%.
         float peak = max(fragColor.r, max(fragColor.g, fragColor.b));
         float backgroundWeight = 1.0 - smoothstep(0.05, 0.35, peak);
-        fragColor.rgb *= 1.0 - 0.048 * rollingBand * backgroundWeight;
+        float bandStrength = 0.30 * mix(0.40, 1.0, backgroundWeight);
+        fragColor.rgb *= 1.0 - bandStrength * rollingBand;
     }
 
     // Subtle CRT brightness flutter: two rhythms keep the pulse uneven.
