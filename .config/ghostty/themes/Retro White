@@ -1,0 +1,28 @@
+# White phosphor variant of Retro Green on a black background.
+background = #000000
+foreground = #eeeeee
+# Use brightness for bold emphasis without thickening the bitmap glyphs.
+bold-color = #ffffff
+font-style-bold = false
+font-style-bold-italic = false
+cursor-color = #ffffff
+cursor-text = #000000
+selection-background = #4d4d4d
+selection-foreground = #ffffff
+
+palette = 0=#000000
+palette = 1=#8b8b8b
+palette = 2=#d9d9d9
+palette = 3=#dbdbdb
+palette = 4=#8b8b8b
+palette = 5=#b8b8b8
+palette = 6=#d9d9d9
+palette = 7=#dfdfdf
+palette = 8=#666666
+palette = 9=#bdbdbd
+palette = 10=#eeeeee
+palette = 11=#ffffff
+palette = 12=#c7c7c7
+palette = 13=#e0e0e0
+palette = 14=#ffffff
+palette = 15=#ffffff

@@ -609,15 +609,20 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     bool green = iForegroundColor.g > iForegroundColor.r * 1.25 &&
                  iForegroundColor.g > iForegroundColor.b * 1.25;
     bool red = iForegroundColor.r > iForegroundColor.g * 1.25;
-    if (!green && !red) return;
+    float foregroundPeak = max(iForegroundColor.r, max(iForegroundColor.g, iForegroundColor.b));
+    float foregroundFloor = min(iForegroundColor.r, min(iForegroundColor.g, iForegroundColor.b));
+    bool white = foregroundFloor > 0.7 && foregroundPeak - foregroundFloor < 0.03 &&
+                 backgroundPeak < 0.12;
+    if (!green && !red && !white) return;
 
-    // Warm orange-red, preserving the shared green/red brightness curve.
-    vec3 foreground = green ? iForegroundColor : vec3(255.0, 120.0, 51.0) / 255.0;
-    vec3 background = green ? iBackgroundColor : vec3(4.0, 0.0, 0.0) / 255.0;
+    // Green and white share the same contrast curve; red stays warm orange-red.
+    vec3 foreground = red ? vec3(255.0, 120.0, 51.0) / 255.0 : iForegroundColor;
+    vec3 background = red ? vec3(4.0, 0.0, 0.0) / 255.0 : iBackgroundColor;
     float intensity = max(fragColor.r, max(fragColor.g, fragColor.b));
     // Read the pale bold color before all text is tinted back to green.
     float paleText = min(fragColor.r, min(fragColor.g, fragColor.b)) / max(intensity, 0.001);
     float boldEmphasis = smoothstep(0.56, 0.64, paleText);
+    if (white) boldEmphasis = smoothstep(0.94, 0.99, intensity);
     if (intensity <= backgroundPeak + 0.002) {
         if (red) {
             vec2 pos = fragCoord / iResolution.xy * 2.0 - 1.0;
@@ -636,9 +641,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 phosphor = foreground / max(peak, 0.001);
     // Keep faint green edges dark so bold bitmap glyphs retain their gaps.
     // Bright cores keep their phosphor glow without flattening the highlights.
-    float exponent = green ? 0.95 : 0.60;
+    float exponent = red ? 0.60 : 0.95;
     // Lift normal green text while keeping brighter emphasis for bold.
-    float gain = green ? mix(0.96, 1.12, boldEmphasis) : 1.15;
+    float gain = red ? 1.15 : mix(0.96, 1.12, boldEmphasis);
     intensity = min(1.0, pow(intensity, exponent) * gain);
     fragColor.rgb = background + (vec3(1.0) - background) * phosphor * intensity;
 }
@@ -812,12 +817,16 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     bool green = iForegroundColor.g > iForegroundColor.r * 1.25 &&
                  iForegroundColor.g > iForegroundColor.b * 1.25;
     bool red = iForegroundColor.r > iForegroundColor.g * 1.25;
-    if ((green || red) && backgroundPeak < 0.12) {
+    float foregroundPeak = max(iForegroundColor.r, max(iForegroundColor.g, iForegroundColor.b));
+    float foregroundFloor = min(iForegroundColor.r, min(iForegroundColor.g, iForegroundColor.b));
+    bool white = foregroundFloor > 0.7 && foregroundPeak - foregroundFloor < 0.03;
+    if ((green || red || white) && backgroundPeak < 0.12) {
         float radialFade = exp(-2.3 * pow(radius / (screenSize * 0.65), 2.0));
         float peak = max(fragColor.r, max(fragColor.g, fragColor.b));
         float backgroundWeight = 1.0 - smoothstep(0.025, 0.20, peak);
-        vec3 ringColor = green ? vec3(0.015, 0.144, 0.033)
-                              : vec3(0.144, 0.0678, 0.0288);
+        vec3 ringColor = white ? vec3(0.1086)
+                              : (green ? vec3(0.015, 0.144, 0.033)
+                                       : vec3(0.144, 0.0678, 0.0288));
         fragColor.rgb += ringColor * ring * radialFade * backgroundWeight;
     }
 

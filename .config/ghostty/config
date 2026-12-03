@@ -15,14 +15,14 @@ background-blur = false
 
 # Generated from shaders/crt.glsl by ./reload-shader.
 # Eight real passes preserve the original appearance and GPU cost.
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-0.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-1.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-2.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-3.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-4.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-5.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-6.glsl
-custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/4da3a368bd30911c/pass-7.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-0.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-1.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-2.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-3.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-4.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-5.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-6.glsl
+custom-shader = /Users/rkrsn/Library/Caches/ghostty-crt/1249c048e3cbc497/pass-7.glsl
 custom-shader-animation = true
 
 # Merge tabs into the title bar when window decorations are enabled.

@@ -5,6 +5,7 @@ Personal terminal config for macOS and the Ubuntu SSH host.
 ## Terminal appearance
 
 - Local Ghostty follows the system appearance: Retro Paper in light mode and Retro Green in dark mode.
+- Optional Retro White provides white phosphor on black, with grayscale CRT rings and the same scan lines, bloom, drift, and rolling band as Retro Green. Matching Zellij theme: `retro-white`; grayscale tab-bar layout: `tabbar-white`.
 - Retro Paper inverts the green palette into near-black ink (`#030303`) on paper white (`#FDFDFD`). Both appearances apply the monochrome filter to application colors.
 - Retro Green uses vivid green text (`#39FF6A`) on an almost-black green background.
 - Local SSH profile: Retro Red phosphor, with the same global shaders.
@@ -61,6 +62,8 @@ Then build the shader passes and reload Ghostty:
 ```
 
 This regenerates the cache paths recorded in `config` for the current machine. The copied config's cache paths must be rebuilt before using it on another machine or after clearing the shader cache.
+
+To use the white-on-black variant, set Ghostty's theme to `light:Retro Paper,dark:Retro White` (or `Retro White` for both appearances). In Zellij's `config.kdl`, set `theme` and `theme_dark` to `"retro-white"`, set `default_layout` to `"tabbar-white"`, and change the new-tab keybinding's layout path to `tabbar-white.kdl`. Keep `theme_light "retro-paper"` for the paper appearance. Reload Ghostty and start a new Zellij session to apply the layout. These variants are installed alongside the existing themes; the default remains Retro Green.
 
 Copy `.config/zellij/` into `~/.config/zellij/`.
 Copy `.zshrc.macos` to `~/.zshrc` for the full macOS shell config.
